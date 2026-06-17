@@ -1,0 +1,52 @@
+name: ${PROJECT_NAME:-dev-copies-extrait-v2}
+
+services:
+
+  db:
+    image: ${DB_IMAGE:-mariadb:10}
+    restart: "unless-stopped"
+    expose:
+      - ${MARIADB_PORT:-3306}
+    environment:
+      MARIADB_DATABASE: ${MARIADB_DATABASE:-bunec_test}
+      MARIADB_USER: ${MARIADB_USER:-bunec_admin}
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD:-BUNEC_admin_2026!}
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:-root}
+    volumes:
+      - db_datas:/var/lib/mysql
+      - ${DB_PATH:-./private}/new_db.sql:/docker-entrypoint-initdb.d/00-init.sql
+      - ${DB_PATH:-./private}/add_users.sql:/docker-entrypoint-initdb.d/01-seeders.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: dockerfile
+    image: copies-extraits-v2
+    restart: "unless-stopped"
+    ports:
+      - "${APP_PORT:-8081}:80"
+    volumes:
+      - ./default.conf:/etc/apache2/sites-available/000-default.conf
+      - ${APP_PATH:-./}:/var/www/html
+    command: sh -c "a2enmod rewrite && apache2-foreground"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  phpmyadmin:
+    image: phpmyadmin
+    restart: "unless-stopped"
+    ports:
+      - ${PHPMYADMIN_PORT:-8091}:80
+    environment:
+      PMA_HOST: ${PMA_HOST:-db}
+      PMA_ABSOLUTE_URI: ${PMA_ABSOLUTE_URI:-}
+
+volumes:
+  db_datas:
+

@@ -1,0 +1,465 @@
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║                 BUNEC SYSTEM - ACCESS CREDENTIALS & GUIDE                    ║
+║                     Bureau National de l'État Civil v2.0                     ║
+║                                                                               ║
+║                            Created: 2026-06-16                               ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+═══════════════════════════════════════════════════════════════════════════════
+📋 TABLE OF CONTENTS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. System Overview & Architecture
+2. Database Configuration
+3. Access Credentials (All Accounts)
+4. Environment Setup
+5. Security Guidelines
+6. Implementation Steps
+
+═══════════════════════════════════════════════════════════════════════════════
+🏗️ 1. SYSTEM OVERVIEW & ARCHITECTURE
+═══════════════════════════════════════════════════════════════════════════════
+
+PROJECT: BUNEC (Bureau National de l'État Civil)
+VERSION: 2.0
+TYPE: Registration Management System
+FRAMEWORK: PHP (Native) + MySQL/MariaDB + Tailwind CSS
+PLATFORM: InfinityFree & Local Ubuntu Development
+
+KEY FEATURES:
+✅ Multi-role Agent Management System
+✅ Birth, Marriage, Death Registration Modules
+✅ Verification & Extract Generation
+✅ Comprehensive Audit Logging
+✅ Session Management & Security
+✅ Responsive Animated UI
+✅ RESTful API (v1)
+
+═══════════════════════════════════════════════════════════════════════════════
+🗄️ 2. DATABASE CONFIGURATION
+═══════════════════════════════════════════════════════════════════════════════
+
+LOCAL DEVELOPMENT:
+┌─────────────────────────────────────────┐
+│ Host:     localhost (127.0.0.1)         │
+│ Port:     3306                          │
+│ Database: bunec_app                     │
+│ User:     bunec_admin                   │
+│ Password: BUNEC_admin_2026!             │
+│ Charset:  utf8mb4                       │
+│ Collation: utf8mb4_unicode_ci            │
+└─────────────────────────────────────────┘
+
+PRODUCTION (InfinityFree):
+┌─────────────────────────────────────────┐
+│ Host:     sql211.infinityfree.com       │
+│ Port:     3306                          │
+│ Database: if0_41339802_bunec_app        │
+│ User:     if0_41339802                  │
+│ Password: wPKqmKIDScXj7u                │
+│ Charset:  utf8mb4                       │
+│ Collation: utf8mb4_unicode_ci            │
+└─────────────────────────────────────────┘
+
+DATABASE TABLES CREATED:
+✓ bunec_agents                 - User/Agent accounts
+✓ bunec_permissions            - Role-based permissions
+✓ bunec_naissances             - Birth registrations
+✓ bunec_mariages               - Marriage registrations
+✓ bunec_deces                  - Death registrations
+✓ bunec_audit_logs             - Audit trail
+✓ bunec_sessions               - Session management
+✓ bunec_settings               - System configuration
+
+═══════════════════════════════════════════════════════════════════════════════
+🔐 3. ACCESS CREDENTIALS
+═══════════════════════════════════════════════════════════════════════════════
+
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║ TIER 1: SUPER ADMINISTRATORS (FULL SYSTEM ACCESS)                            ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+🔑 SUPER ADMIN #1 - System Administrator
+├─ Matricule:        SA-2026-001
+├─ Password:         SuperAdmin@2026!
+├─ Email:            admin@bunec.cm
+├─ Role:             SUPER_ADMIN
+├─ Permissions:      * (All permissions)
+├─ Status:           ACTIVE
+└─ Description:      Full system control, user management, configuration
+
+🔑 SUPER ADMIN #2 - Chief Supervisor
+├─ Matricule:        SA-2026-002
+├─ Password:         ChiefSuper@2026!
+├─ Email:            supervisor@bunec.cm
+├─ Role:             SUPER_ADMIN
+├─ Permissions:      
+│   ├─ view_all_dossiers
+│   ├─ approve_dossier
+│   ├─ manage_reports
+│   └─ manage_users
+├─ Status:           ACTIVE
+└─ Description:      Supervision générale et gestion des rapports
+
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║ TIER 2: ADMINISTRATIVE AGENTS                                                ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+🔑 ADMIN #1 - System Administrator
+├─ Matricule:        ADM-2026-001
+├─ Password:         Admin@2026!Sec
+├─ Email:            adminnet@bunec.cm
+├─ Role:             ADMIN
+├─ Permissions:
+│   ├─ create_agent
+│   ├─ delete_agent
+│   ├─ edit_agent
+│   ├─ view_reports
+│   └─ manage_users
+├─ Status:           ACTIVE
+└─ Description:      Gestion administrative générale
+
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║ TIER 3: SPECIALIZED REGISTRATION AGENTS                                      ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+🔑 AGENT #1 - Birth Registration (Naissance)
+├─ Matricule:        AG-NAISSANCE-001
+├─ Password:         Naiss@2026!Sec
+├─ Email:            agent.naissance@bunec.cm
+├─ Role:             AGENT_N
+├─ Permissions:
+│   ├─ create_dossier_n
+│   ├─ edit_dossier_n
+│   └─ view_dossier_n
+├─ Status:           ACTIVE
+└─ Description:      Agent spécialisé en actes de naissance
+
+🔑 AGENT #2 - Marriage Registration (Mariage)
+├─ Matricule:        AG-MARIAGE-001
+├─ Password:         Mariage@2026!Sec
+├─ Email:            agent.mariage@bunec.cm
+├─ Role:             AGENT_M
+├─ Permissions:
+│   ├─ create_dossier_m
+│   ├─ edit_dossier_m
+│   └─ view_dossier_m
+├─ Status:           ACTIVE
+└─ Description:      Agent spécialisé en actes de mariage
+
+🔑 AGENT #3 - Death Registration (Décès)
+├─ Matricule:        AG-DECES-001
+├─ Password:         Deces@2026!Sec
+├─ Email:            agent.deces@bunec.cm
+├─ Role:             AGENT_D
+├─ Permissions:
+│   ├─ create_dossier_d
+│   ├─ edit_dossier_d
+│   └─ view_dossier_d
+├─ Status:           ACTIVE
+└─ Description:      Agent spécialisé en actes de décès
+
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║ TIER 4: VERIFICATION & VALIDATION                                            ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+🔑 VERIFICATION AGENT
+├─ Matricule:        AG-VERIF-001
+├─ Password:         Verif@2026!Sec
+├─ Email:            agent.verification@bunec.cm
+├─ Role:             AGENT_V
+├─ Permissions:
+│   ├─ verify_dossier
+│   ├─ generate_extracts
+│   └─ view_reports
+├─ Status:           ACTIVE
+└─ Description:      Vérification et validation des dossiers
+
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║ TIER 5: SUPERVISION & AUDIT                                                  ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+🔑 SUPERVISOR AGENT
+├─ Matricule:        AG-SUPER-001
+├─ Password:         Super@2026!Sec
+├─ Email:            supervisor.agent@bunec.cm
+├─ Role:             SUPERVISOR
+├─ Permissions:
+│   ├─ view_all_dossiers
+│   ├─ approve_dossier
+│   └─ view_reports
+├─ Status:           ACTIVE
+└─ Description:      Supervision et approbation des dossiers
+
+🔑 AUDITOR AGENT
+├─ Matricule:        AG-AUDIT-001
+├─ Password:         Audit@2026!Sec
+├─ Email:            auditor@bunec.cm
+├─ Role:             AUDITOR
+├─ Permissions:
+│   ├─ view_logs
+│   ├─ view_reports
+│   └─ export_data
+├─ Status:           ACTIVE
+└─ Description:      Audit et conformité système
+
+═══════════════════════════════════════════════════════════════════════════════
+⚙️ 4. ENVIRONMENT SETUP
+═══════════════════════════════════════════════════════════════════════════════
+
+4.1 LOCAL DEVELOPMENT SETUP (Ubuntu/Linux)
+───────────────────────────────────────────
+
+STEP 1: Clone Repository
+```bash
+cd ~/projects
+git clone <repository-url> copies-extraits-v2-yannick
+cd copies-extraits-v2-yannick
+```
+
+STEP 2: Configure Environment Variables
+```bash
+cp example.env .env
+nano .env  # Edit with your local DB credentials
+```
+
+STEP 3: Create Database
+```bash
+mysql -u root -p
+> CREATE DATABASE bunec_app CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+> CREATE USER 'bunec_admin'@'localhost' IDENTIFIED BY 'BUNEC_admin_2026!';
+> GRANT ALL PRIVILEGES ON bunec_app.* TO 'bunec_admin'@'localhost';
+> FLUSH PRIVILEGES;
+> EXIT;
+```
+
+STEP 4: Initialize Database Schema
+```bash
+mysql -u bunec_admin -p bunec_app < private/config/database_init.sql
+```
+
+STEP 5: Start Development Server
+```bash
+# Using PHP built-in server
+php -S localhost:8000
+
+# Or using Apache (ensure mod_rewrite is enabled)
+sudo a2enmod rewrite
+sudo systemctl restart apache2
+```
+
+STEP 6: Access Application
+```
+http://localhost:8000
+```
+
+4.2 PRODUCTION SETUP (InfinityFree)
+──────────────────────────────────
+
+STEP 1: Upload Files via FTP
+- Host: ftp211.infinityfree.com
+- Username: <provided-by-infinityfree>
+- Password: <provided-by-infinityfree>
+- Upload all files to /htdocs/ directory
+
+STEP 2: Configure .env for Production
+```
+MARIADB_HOST=sql211.infinityfree.com
+MARIADB_DATABASE=if0_41339802_bunec_app
+MARIADB_USER=if0_41339802
+MARIADB_PASSWORD=wPKqmKIDScXj7u
+MARIADB_PORT=3306
+```
+
+STEP 3: Initialize Database
+- Use phpMyAdmin to create database
+- Import database_init.sql file
+
+STEP 4: Configure Virtual Host
+```apache
+<VirtualHost *:80>
+    ServerAdmin webmaster@bunec.cm
+    DocumentRoot /var/www/html/
+    ServerName bunec.infinityfree.com
+    
+    <Directory /var/www/html/>
+        DirectoryIndex index.php
+        AllowOverride All
+        Options FollowSymLinks
+        Require all granted
+    </Directory>
+    
+    <Directory /var/www/html/private>
+        Require all denied
+    </Directory>
+</VirtualHost>
+```
+
+STEP 5: Enable SSL Certificate (Let's Encrypt)
+```bash
+sudo certbot certonly --webroot -w /var/www/html -d bunec.infinityfree.com
+```
+
+═══════════════════════════════════════════════════════════════════════════════
+🔒 5. SECURITY GUIDELINES
+═══════════════════════════════════════════════════════════════════════════════
+
+⚠️ CRITICAL SECURITY NOTES:
+
+1. PASSWORD MANAGEMENT
+   ✓ All passwords in this document are for INITIAL SETUP ONLY
+   ✓ Change all passwords IMMEDIATELY after first login
+   ✓ Use strong, unique passwords (min 12 characters)
+   ✓ Never share credentials via email or chat
+   ✓ Store passwords in secure password manager (e.g., 1Password, Bitwarden)
+
+2. DATABASE SECURITY
+   ✓ Always use encrypted connections (SSL/TLS)
+   ✓ Restrict database access to authorized IPs only
+   ✓ Regular backups (daily for production)
+   ✓ Monitor database access logs
+   ✓ Never expose database credentials in code
+
+3. APPLICATION SECURITY
+   ✓ Enable CSRF protection on all forms
+   ✓ Implement rate limiting for login attempts
+   ✓ Use HTTPS for all communications
+   ✓ Keep all dependencies updated
+   ✓ Implement Two-Factor Authentication (optional)
+   ✓ Regular security audits
+
+4. SESSION MANAGEMENT
+   ✓ Session timeout: 12 hours (configurable)
+   ✓ Max login attempts: 5 (before lockout)
+   ✓ Lockout duration: 30 minutes
+   ✓ All sessions logged and auditable
+   ✓ IP address verification
+
+5. AUDIT & COMPLIANCE
+   ✓ All actions logged in bunec_audit_logs table
+   ✓ Maintain complete audit trail
+   ✓ Regular compliance checks
+   ✓ Data retention policies
+   ✓ GDPR compliance for personal data
+
+6. FILE UPLOADS
+   ✓ Max upload size: 50 MB
+   ✓ Allowed MIME types configured
+   ✓ Virus scanning recommended
+   ✓ Store uploads outside webroot
+   ✓ Validate all uploaded files
+
+═══════════════════════════════════════════════════════════════════════════════
+📝 6. IMPLEMENTATION STEPS
+═══════════════════════════════════════════════════════════════════════════════
+
+PHASE 1: INITIAL SETUP (Day 1-2)
+┌─────────────────────────────────────────────────────────────────────────┐
+│ ✅ Review configuration files (config.php, agents.php)                  │
+│ ✅ Set up environment variables (.env file)                            │
+│ ✅ Create and initialize database                                      │
+│ ✅ Verify database tables created successfully                         │
+│ ✅ Test local development server                                       │
+│ ✅ Test login with all account types                                   │
+└─────────────────────────────────────────────────────────────────────────┘
+
+PHASE 2: ENHANCEMENT (Day 3-5)
+┌─────────────────────────────────────────────────────────────────────────┐
+│ ✅ Review improved login page animations                               │
+│ ✅ Test responsive design on mobile                                    │
+│ ✅ Verify all agent permissions working                                │
+│ ✅ Test audit logging                                                  │
+│ ✅ Set up backup strategies                                            │
+│ ✅ Configure email notifications                                       │
+└─────────────────────────────────────────────────────────────────────────┘
+
+PHASE 3: PRODUCTION DEPLOYMENT (Day 6-7)
+┌─────────────────────────────────────────────────────────────────────────┐
+│ ✅ Upload to production server                                         │
+│ ✅ Configure SSL certificate                                           │
+│ ✅ Initialize production database                                      │
+│ ✅ Update environment variables                                        │
+│ ✅ Test all endpoints                                                  │
+│ ✅ Monitor error logs                                                  │
+│ ✅ Set up monitoring and alerting                                      │
+└─────────────────────────────────────────────────────────────────────────┘
+
+PHASE 4: TRAINING & DEPLOYMENT (Day 8+)
+┌─────────────────────────────────────────────────────────────────────────┐
+│ ✅ Train agents on their roles and permissions                         │
+│ ✅ Distribute login credentials securely                               │
+│ ✅ Enable two-factor authentication                                    │
+│ ✅ Start production operations                                         │
+│ ✅ Monitor system performance                                          │
+│ ✅ Set up incident response procedures                                 │
+└─────────────────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+📊 QUICK LOGIN TEST
+═══════════════════════════════════════════════════════════════════════════════
+
+To test the system after setup:
+
+1. Navigate to: http://localhost:8000 (or your domain)
+
+2. Test with Super Admin (Full Access):
+   Matricule: SA-2026-001
+   Password: SuperAdmin@2026!
+
+3. Test with Birth Agent:
+   Matricule: AG-NAISSANCE-001
+   Password: Naiss@2026!Sec
+
+4. Verify:
+   ✓ Login successful
+   ✓ Dashboard accessible
+   ✓ Permissions working
+   ✓ Audit logs recording
+   ✓ Session timeout after 12 hours
+
+═══════════════════════════════════════════════════════════════════════════════
+📞 SUPPORT & TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════════
+
+Common Issues:
+
+1. "Database connection failed"
+   → Verify DB credentials in .env file
+   → Check if database server is running
+   → Verify user has proper permissions
+
+2. "Login page shows blank/errors"
+   → Check error logs in /logs/ directory
+   → Verify all PHP extensions are installed
+   → Clear browser cache (Ctrl+Shift+Delete)
+
+3. "Session expires too quickly"
+   → Check SESSION_TIMEOUT in config.php
+   → Verify server time is correct
+   → Check cookie settings
+
+4. "Cannot access private directory"
+   → Verify .htaccess file is in place
+   → Check Apache modules enabled
+   → Verify directory permissions (755)
+
+═══════════════════════════════════════════════════════════════════════════════
+📄 FILES MODIFIED/CREATED
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ MODIFIED:
+   • private/views/1_g_login.php          (Enhanced animations & UI)
+   • private/config/config.php            (Comprehensive configuration v2.0)
+
+✅ CREATED:
+   • private/config/agents.php            (Agent credentials & roles)
+   • private/config/database_init.sql     (Database schema)
+   • ACCESS_GUIDE.txt                     (This file)
+
+═══════════════════════════════════════════════════════════════════════════════
+⏰ LAST UPDATED: 2026-06-16 22:35:00
+═══════════════════════════════════════════════════════════════════════════════
+
+For questions or issues, contact: dev@bunec.cm

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copies Extraits V2 - BUNEC</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 800px;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .status {
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .status h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .status-item {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            padding: 8px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .status-item:last-child {
+            border-bottom: none;
+        }
+        
+        .status-icon {
+            font-size: 20px;
+            margin-right: 15px;
+            min-width: 30px;
+        }
+        
+        .status-text {
+            flex: 1;
+            text-align: left;
+            color: #333;
+        }
+        
+        .status-text strong {
+            color: #667eea;
+        }
+        
+        .ok { color: #27ae60; }
+        .warning { color: #f39c12; }
+        .error { color: #e74c3c; }
+        
+        .setup-guide {
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .setup-guide h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .setup-step {
+            margin: 12px 0;
+            padding: 10px;
+            background: white;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+        }
+        
+        .setup-step strong {
+            color: #667eea;
+        }
+        
+        .code {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 12px;
+            border-radius: 4px;
+            margin: 8px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #ecf0f1;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background: #bdc3c7;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            color: #666;
+            font-size: 12px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">📋</div>
+        <h1>Copies Extraits V2</h1>
+        <p class="subtitle">Plateforme e-services BUNEC</p>
+        
+        <div class="status">
+            <h2>📊 État du Système</h2>
+            <div class="status-item">
+                <span class="status-icon ok">✓</span>
+                <div class="status-text">
+                    <strong>Projet téléchargé</strong><br>
+                    Dossier: <code>copies-extraits-v2-yannick</code>
+                </div>
+            </div>
+            <div class="status-item">
+                <span class="status-icon error">✗</span>
+                <div class="status-text">
+                    <strong>PHP Server</strong><br>
+                    Pas encore démarré - Installation requise
+                </div>
+            </div>
+            <div class="status-item">
+                <span class="status-icon warning">?</span>
+                <div class="status-text">
+                    <strong>Base de Données</strong><br>
+                    MySQL/MariaDB - Configuration optionnelle
+                </div>
+            </div>
+        </div>
+        
+        <div class="setup-guide">
+            <h3>🚀 PROCHAINES ETAPES (3 minutes)</h3>
+            
+            <div class="setup-step">
+                <strong>ETAPE 1: Installer PHP</strong>
+                <p style="margin-top: 8px;">Télécharger depuis: <a href="https://windows.php.net/download/" target="_blank" style="color: #667eea;">windows.php.net</a></p>
+                <p>Ou exécuter (PowerShell Admin):</p>
+                <div class="code">choco install php mysql -y</div>
+            </div>
+            
+            <div class="setup-step">
+                <strong>ETAPE 2: Démarrer le serveur PHP</strong>
+                <p style="margin-top: 8px;">Ouvrir PowerShell/Git Bash et exécuter:</p>
+                <div class="code">cd "c:\Users\danie\Documents\copies-extraits-v2-yannick"
+php -S localhost:8000</div>
+            </div>
+            
+            <div class="setup-step">
+                <strong>ETAPE 3: Accéder au projet</strong>
+                <p style="margin-top: 8px;">Aller à: <strong>http://localhost:8000</strong></p>
+            </div>
+        </div>
+        
+        <div class="buttons">
+            <button class="btn btn-primary" onclick="copyToClipboard('php -S localhost:8000')">
+                📋 Copier commande
+            </button>
+            <button class="btn btn-secondary" onclick="openGuide()">
+                📖 Guide complet
+            </button>
+        </div>
+        
+        <div class="footer">
+            <p>📁 Projet: <strong>copies-extraits-v2-yannick</strong></p>
+            <p>🏗️ Architecture: MVC PHP natif</p>
+            <p>🗄️ Base: MySQL/MariaDB</p>
+            <p style="margin-top: 15px;">
+                Contributeurs: Nathe, Wisdom, Victorine, Yannick
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('✅ Commande copiée dans le presse-papiers!');
+            }).catch(() => {
+                prompt('Copier cette commande:', text);
+            });
+        }
+        
+        function openGuide() {
+            window.open('README.md', '_blank');
+        }
+    </script>
+</body>
+</html>

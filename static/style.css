@@ -1,0 +1,202 @@
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+
+body,
+html {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* Smooth transition for both sidebar and main content shift */
+#sidebar {
+    transition: width 0.3s ease-in-out;
+}
+
+#main-content {
+    transition: all 0.3s ease-in-out;
+}
+
+/* Logo en arrière-plan (Watermark) agrandi et centré */
+.bg-watermark {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px;
+    /* Plus grand selon votre demande */
+    opacity: 0.1;
+    /* Opacité légèrement augmentée pour être visible */
+    z-index: -1;
+    pointer-events: none;
+}
+
+
+
+.login-split {
+    display: flex;
+    height: calc(100vh - 70px);
+    /* Ajusté pour laisser place au footer */
+}
+
+.left-panel {
+    flex: 1;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.right-panel {
+    width: 40%;
+    background-color: #1aa6c9;
+    /* Bleu selon le croquis image_c0f9dd.png */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+
+
+
+/* ==========================
+   ANIMATIONS GLOBALES
+========================== */
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulseGlow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 10px rgba(26, 166, 201, .3);
+    }
+
+    50% {
+        box-shadow: 0 0 30px rgba(26, 166, 201, .6);
+    }
+}
+
+.fade-up {
+    animation: slideUp .8s ease forwards;
+}
+
+.zoom-in {
+    animation: zoomIn .7s ease forwards;
+}
+
+/* ==========================
+   CARTES DASHBOARD
+========================== */
+
+.dashboard-card {
+    border-radius: 24px;
+    background: white;
+    transition: .4s;
+    overflow: hidden;
+    position: relative;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-8px);
+    box-shadow:
+        0 20px 40px rgba(0,0,0,.15);
+}
+
+.dashboard-card::before {
+    content: "";
+    position: absolute;
+    height: 5px;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background: linear-gradient(
+        90deg,
+        #1aa6c9,
+        #00d4ff
+    );
+}
+
+/* ==========================
+   SIDEBAR
+========================== */
+
+#sidebar {
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,.95);
+}
+
+#sidebar a:hover {
+    transform: translateX(8px);
+}
+
+/* ==========================
+   BOUTONS
+========================== */
+
+.btn-modern {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-modern:hover {
+    transform: translateY(-2px);
+}
+
+.btn-modern::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,.2);
+    border-radius: 50%;
+    top: -150px;
+    left: -150px;
+    transition: .5s;
+}
+
+.btn-modern:hover::after {
+    transform: scale(1.5);
+}
+
+/* ==========================
+   LOGO
+========================== */
+
+.bg-watermark {
+    animation: pulseGlow 5s infinite;
+}

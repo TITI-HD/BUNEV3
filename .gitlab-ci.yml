@@ -1,0 +1,80 @@
+stages:
+  - deploy
+
+# Deploy to Dev Server
+deploy-dev:
+  stage: deploy
+  environment:
+    name: develop
+    url: https://dev.etatcivil.cm/copies-extraits-v2
+  tags: [ shell_b-r1 ]
+  rules:
+    - if: "$CI_COMMIT_REF_NAME == \"develop\""
+  before_script:
+    - mv example.env .env
+    - sed -i "s|PROJECT_NAME=.*|PROJECT_NAME=dev-copies-extrait-v2|g" .env
+    - sed -i "s|APP_PORT=.*|APP_PORT=20259|g" .env
+    - sed -i "s|APP_PATH=.*|APP_PATH=./public_html/|g" .env
+    - sed -i "s|DB_PATH=.*|DB_PATH=./public_html/private|g" .env
+    - sed -i "s|MARIADB_DATABASE=.*|MARIADB_DATABASE=bunec_test|g" .env
+    - sed -i "s|MARIADB_USER=.*|MARIADB_USER=bunec_admin|g" .env
+    - sed -i "s|MARIADB_PASSWORD=.*|MARIADB_PASSWORD=BUNEC_admin_2026!|g" .env
+    - sed -i "s|MARIADB_ROOT_PASSWORD=.*|MARIADB_ROOT_PASSWORD=root|g" .env
+    - sed -i "s|PHPMYADMIN_PORT=.*|PHPMYADMIN_PORT=20260|g" .env
+    # Create Target Folder if not exist
+    - sshpass -p "$pass" ssh -o StrictHostKeyChecking=no $user@$host "mkdir -p
+      /home/$user/copies_extraits_v2.dev/public_html"
+    - sshpass -p "$pass" rsync -driczvl -e "ssh -o StrictHostKeyChecking=no"
+      --include='docker*' --include='.env' --include='default.conf'
+      --exclude='*' ./ $user@$host:/home/$user/copies_extraits_v2.dev/
+
+  script:
+    - echo -e "Deploy to Dev Env | user=$user"
+    - sshpass -p "$pass" rsync -driczl --delete -e "ssh -o
+      StrictHostKeyChecking=no" --exclude='*.md' --exclude='.git*'
+      --exclude='default.conf' --exclude='docker*' --exclude='LICENSE' ./
+      $user@$host:/home/$user/copies_extraits_v2.dev/public_html/
+    - sshpass -p "$pass" ssh $user@$host "cd /home/$user/copies_extraits_v2.dev/
+      && docker compose up -d --build --remove-orphans"
+    - echo -e "Deployment finished successfully !"
+
+# Deploy to Test Server
+deploy-test:
+  stage: deploy
+  environment:
+    name: test
+    url: https://test.etatcivil.cm/copies-extraits-v2
+  tags: [ shell_b-r1 ]
+  rules:
+    - if: "$CI_PIPELINE_SOURCE == \"merge_request_event\" &&
+        $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == \"test\""
+      when: always
+    - when: never
+  before_script:
+    - mv example.env .env
+    - sed -i "s|PROJECT_NAME=.*|PROJECT_NAME=test-copies-extrait-v2|g" .env
+    - sed -i "s|APP_PORT=.*|APP_PORT=20261|g" .env
+    - sed -i "s|APP_PATH=.*|APP_PATH=./public_html/|g" .env
+    - sed -i "s|DB_PATH=.*|DB_PATH=./public_html/private|g" .env
+    - sed -i "s|MARIADB_DATABASE=.*|MARIADB_DATABASE=bunec_test|g" .env
+    - sed -i "s|MARIADB_USER=.*|MARIADB_USER=bunec|g" .env
+    - sed -i "s|MARIADB_PASSWORD=.*|MARIADB_PASSWORD=bunec2020|g" .env
+    - sed -i "s|MARIADB_ROOT_PASSWORD=.*|MARIADB_ROOT_PASSWORD=root|g" .env
+    - sed -i "s|PHPMYADMIN_PORT=.*|PHPMYADMIN_PORT=20262|g" .env
+    # Create Target Folder if not exist
+    - sshpass -p "$pass" ssh -o StrictHostKeyChecking=no $user@$host "mkdir -p
+      /home/$user/copies_extraits_v2.test/public_html"
+    - sshpass -p "$pass" rsync -driczvl -e "ssh -o StrictHostKeyChecking=no"
+      --include='docker*' --include='.env' --include='default.conf'
+      --exclude='*' ./ $user@$host:/home/$user/copies_extraits_v2.test/
+
+  script:
+    - echo -e "Deploy to Test Env | user=$user"
+    - sshpass -p "$pass" rsync -driczl --delete -e "ssh -o
+      StrictHostKeyChecking=no" --exclude='*.md' --exclude='.git*'
+      --exclude='default.conf' --exclude='docker*' --exclude='LICENSE' ./
+      $user@$host:/home/$user/copies_extraits_v2.test/public_html/
+    - sshpass -p "$pass" ssh $user@$host "cd
+      /home/$user/copies_extraits_v2.test/ && docker compose up -d
+      --build  --remove-orphans"
+    - echo -e "Deployment finished successfully !"

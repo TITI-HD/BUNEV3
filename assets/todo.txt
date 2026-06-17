@@ -1,0 +1,42 @@
+Accuiel {
+    -modifier les images de representation pour les actions (quelle soient de mellieur qualiter)
+    -mettre un bon text de bien venue
+}:Abanda, Yanick
+
+securiter {
+    -retirer les cles api des scipt js
+    -les entrer sur les formulaires doivent etre verifier(frontend et backend)
+}:Wisdom, Eskil
+
+Dossier {
+    -ajouter un champ de pourcentage de traitement
+    -corriger le button de modification de Dossier
+}:Wisdom, Yannick
+
+demand {
+    -ajouter un champ pour le statue de traitement
+}:Wisdom, Yannickgit status
+production {
+    -verifier la conformiter des text sure les pdf production coter professionel et administratif
+    -ajouter un try exept pour eviter les erreurs lors de la production
+}:Abanda, Daniel, Wisdom, Yanick
+
+voir_demand {
+    -ajouter un bouton lier au pdf deja produit pour telechargement ou visusalisation
+}Yannick
+
+design et ergonomie {
+    -rendre de design de toutes les pages uniform
+}Yannick, Daniel
+
+enregistrement {
+    cree ou retirer les champ util ou unitile
+}Wisdom, Abanda
+
+parametre {
+    -ajouter un button pour changer de theme
+    -proposer dautre parametres
+}:Yannick
+
+
+
